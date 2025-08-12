@@ -1,0 +1,28 @@
+[licenses]
+allow = [
+    "Apache-2.0 WITH LLVM-exception",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-DFS-2016",
+    "Unicode-3.0",
+    "Zlib",
+]
+exceptions = [
+  # This crate is only used at build time for fetching build artifacts.
+  { allow = ["OpenSSL"], crate = "ring" },
+  # This crate is only used when fuzzing the image crate and is not used at runtime.
+  { allow = ["NCSA"], crate = "libfuzzer-sys" }
+]
+
+confidence-threshold = 0.8
+
+[[licenses.clarify]]
+name = "ring"
+expression = "MIT AND ISC AND OpenSSL"
+license-files = [
+    { path = "LICENSE", hash = 0xbd0eed23 }
+]
